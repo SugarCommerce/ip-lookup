@@ -73,6 +73,7 @@ Every client takes its settings as an array, and has setters for them:
 ```php
 new IPQualityScore( $key, array(
 	'cache'       => true,   // set_cache_enabled()
+	'timeout'     => 3,      // set_timeout(): the longest a request may take
 	'cache_ttl'   => 3600,   // set_cache_ttl(); ProxyCheck defaults to 600
 	'failure_ttl' => 60,     // set_failure_ttl(); 0 retries every time
 	'strictness'  => 1,      // IPQualityScore only: 0 to 3
@@ -86,6 +87,28 @@ provider kept -- with a persistent object cache too, where the answers are
 not in the options table: it starts a new generation of cache keys (an
 option named `iplookup_{id}_generation`), so nothing kept before is found again. Errors are `WP_Error`s whose codes start with the provider's
 id: `proxycheck_api_error`, `ipinfo_invalid_ip`, `abuseipdb_recent_failure`.
+
+## What each service can say
+
+Choosing a service, a shop owner needs to know what it will tell them.
+`Capabilities` says it in words, question by question -- the network, VPN,
+proxy, Tor, data centre, a risk score, the country -- and whether each is
+on every plan, only a paid one, or never:
+
+```php
+use SugarCommerce\IpLookup\Capabilities;
+
+Capabilities::of( 'ipinfo' );                         // [ 'network' => 'yes', 'vpn' => 'paid', 'risk' => 'no', ... ]
+Capabilities::offers( $provider, Capabilities::VPN ); // on some plan
+Capabilities::describe( 'abuseipdb', Capabilities::VPN ); // "AbuseIPDB does not say."
+Capabilities::labels();                               // each question, named
+Capabilities::needs_key( 'ipqualityscore' );          // true: it answers nothing without one
+Capabilities::key_note( 'proxycheck' );               // what its key is for, in a sentence
+Capabilities::score_note( 'ipqualityscore' );         // what its score measures
+```
+
+It agrees with what each provider's `lookup()` fills in, and a test holds
+the two together. A provider of your own is `unknown` for every question.
 
 ## The common answer
 
@@ -180,6 +203,7 @@ read it.
 
 ## Layout
 
+* `src/Capabilities.php`: what each service can say, in words.
 * `src/Lookup.php`, `Provider.php` and `src/Providers/`: asking one service or
   several. `src/Conditions.php` (with `src/Traits/Conditions/`) builds the
   rules a shop owner picks from.
