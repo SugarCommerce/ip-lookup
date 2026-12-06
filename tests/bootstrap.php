@@ -233,7 +233,18 @@ function is_email( $email ) {
  * @return string
  */
 function get_bloginfo( $show = '' ) {
-	return 'name' === $show ? 'Test <b>Shop</b>' : '';
+	// As WordPress stores it: escaped for HTML.
+	return 'name' === $show ? 'Test &amp; Shop' : '';
+}
+
+/**
+ * @param string $text        Text.
+ * @param int    $quote_style Quotes.
+ *
+ * @return string
+ */
+function wp_specialchars_decode( $text, $quote_style = ENT_NOQUOTES ) {
+	return htmlspecialchars_decode( (string) $text, (int) $quote_style );
 }
 
 /**

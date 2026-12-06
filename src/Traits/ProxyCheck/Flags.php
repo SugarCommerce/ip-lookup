@@ -12,6 +12,7 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\IpLookup\Traits\ProxyCheck;
 
+use SugarCommerce\Support\Site;
 use WP_Error;
 
 /**
@@ -307,7 +308,7 @@ trait Flags {
 		$this->flag( 'query_tagging', $enable );
 
 		if ( $enable && '' === $this->parameters['tag'] && function_exists( 'get_bloginfo' ) ) {
-			$this->parameters['tag'] = sanitize_text_field( (string) get_bloginfo( 'name' ) );
+			$this->parameters['tag'] = Site::name();
 		}
 
 		return $this;

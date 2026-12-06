@@ -169,7 +169,7 @@ final class ProxyCheckTest extends TestCase {
 		$client->set_vpn( 3 )->set_inf( true )->set_port( true )->set_seen( true )->set_node( true )->set_time( true );
 		$client->set_query_tagging( true );
 
-		$this->assertSame( 'Test Shop', $client->get_tag() );
+		$this->assertSame( 'Test & Shop', $client->get_tag(), 'The site\'s name as typed, not as stored.' );
 		$this->assertSame( 3, $client->get_vpn() );
 		$this->assertTrue( $client->get_inf() && $client->get_port() && $client->get_seen() && $client->get_node() && $client->get_time() );
 		$this->assertSame( 600, $client->get_cache_ttl() );
