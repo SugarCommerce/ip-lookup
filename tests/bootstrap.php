@@ -181,6 +181,56 @@ function sanitize_text_field( $text ) {
 }
 
 /**
+ * Core's wp_parse_url(): parse_url(), with a URL that starts with `//` or
+ * `/` read as core reads it.
+ *
+ * @param string $url       URL.
+ * @param int    $component One part (PHP_URL_*), or -1 for all.
+ *
+ * @return mixed
+ */
+function wp_parse_url( $url, $component = -1 ) {
+	$to_unset = array();
+	$url      = (string) $url;
+
+	if ( str_starts_with( $url, '//' ) ) {
+		$to_unset[] = 'scheme';
+		$url        = 'placeholder:' . $url;
+	} elseif ( str_starts_with( $url, '/' ) ) {
+		$to_unset[] = 'scheme';
+		$to_unset[] = 'host';
+		$url        = 'placeholder://placeholder' . $url;
+	}
+
+	$parts = parse_url( $url ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- The stub of the function that wraps it.
+
+	if ( false === $parts ) {
+		return false;
+	}
+
+	foreach ( $to_unset as $key ) {
+		unset( $parts[ $key ] );
+	}
+
+	if ( -1 === $component ) {
+		return $parts;
+	}
+
+	$keys = array(
+		PHP_URL_SCHEME   => 'scheme',
+		PHP_URL_HOST     => 'host',
+		PHP_URL_PORT     => 'port',
+		PHP_URL_USER     => 'user',
+		PHP_URL_PASS     => 'pass',
+		PHP_URL_PATH     => 'path',
+		PHP_URL_QUERY    => 'query',
+		PHP_URL_FRAGMENT => 'fragment',
+	);
+
+	return $parts[ $keys[ $component ] ?? '' ] ?? null;
+}
+
+/**
  * @param string $text Text.
  *
  * @return string

@@ -109,8 +109,8 @@ final class Field {
 		}
 
 		$value  = trim( $value );
-		$scheme = strtolower( (string) parse_url( $value, PHP_URL_SCHEME ) );
-		$host   = (string) parse_url( $value, PHP_URL_HOST );
+		$scheme = strtolower( (string) wp_parse_url( $value, PHP_URL_SCHEME ) );
+		$host   = (string) wp_parse_url( $value, PHP_URL_HOST );
 
 		if ( ! in_array( $scheme, array( 'http', 'https' ), true ) || '' === $host || 1 === preg_match( '/[\s"\'<>`]/', $value ) ) {
 			return null;
