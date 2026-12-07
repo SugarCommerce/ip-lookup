@@ -21,8 +21,6 @@ use SugarCommerce\Network\Remote\Service;
 use WP_Error;
 
 /**
- * Class IPInfo
- *
  * IPinfo (https://ipinfo.io/developers): where an address is, whose network
  * it is on, and -- on the Business plan -- whether it is a VPN, proxy, Tor
  * exit, relay or data centre.

@@ -25,8 +25,6 @@ use SugarCommerce\Network\Remote\Service;
 use WP_Error;
 
 /**
- * Class ProxyCheck
- *
  * ProxyCheck.io (https://proxycheck.io/api/): whether an address is a proxy
  * or a VPN -- down to which VPN, and whether that VPN keeps logs or takes
  * crypto -- its risk, where it is, and whether an email address is

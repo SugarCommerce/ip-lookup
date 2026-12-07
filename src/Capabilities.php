@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\IpLookup;
 
 /**
- * Class Capabilities
- *
  * What each service can say about an address, in words a shop owner reads
  * when choosing one: which network it is on, whether it is a VPN, a proxy,
  * a Tor exit or a data centre, a risk score, and the country -- and, for

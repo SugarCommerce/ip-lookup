@@ -26,8 +26,6 @@ use SugarCommerce\IpLookup\Traits\Conditions\Builders;
 use WP_Error;
 
 /**
- * Class Conditions
- *
  * Each service's answers as conditions in a sugarcommerce/conditions rule
  * builder -- "Proxy is yes", "Fraud Score is at least 75", "VPN Operator is
  * any of Mullvad" -- under the ids wp-conditions gave them, so rules saved

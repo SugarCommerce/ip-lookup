@@ -15,8 +15,6 @@ namespace SugarCommerce\IpLookup\Models\IPInfo;
 use SugarCommerce\Network\Models\Remote\Response;
 
 /**
- * Class Domains
- *
  * Domains hosted on the address. Premium plan.
  *
  * @since 1.0.0

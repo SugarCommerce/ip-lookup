@@ -16,8 +16,6 @@ use SugarCommerce\Support\Site;
 use WP_Error;
 
 /**
- * Trait Flags
- *
  * The query flags ProxyCheck is asked with: how hard to look for VPNs,
  * whether to send the network, the risk, the port, when it was last seen,
  * how many days back a detection counts, and the dashboard tag.

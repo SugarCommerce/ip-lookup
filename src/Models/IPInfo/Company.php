@@ -15,8 +15,6 @@ namespace SugarCommerce\IpLookup\Models\IPInfo;
 use SugarCommerce\Network\Models\Remote\Response;
 
 /**
- * Class Company
- *
  * The company the address is registered to. Business plan and above.
  *
  * @since 1.0.0

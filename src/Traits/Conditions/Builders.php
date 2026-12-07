@@ -16,8 +16,6 @@ use SugarCommerce\Geo\Countries;
 use SugarCommerce\Plugin\Build;
 
 /**
- * Trait Builders
- *
  * The shapes a condition takes in the rule builder -- yes/no, a number, a
  * text, tags, a choice, a country -- so each provider's list is one line
  * per condition.

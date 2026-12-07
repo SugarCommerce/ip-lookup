@@ -15,8 +15,6 @@ namespace SugarCommerce\IpLookup\Traits\ProxyCheck;
 use SugarCommerce\IpLookup\Support\Field;
 
 /**
- * Trait Verdict
- *
  * The verdict put on every answer: `block` is yes for a proxy or a VPN,
  * a risk over the block line, or a blocked country, and no again for an
  * allowed one.

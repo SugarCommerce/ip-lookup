@@ -23,8 +23,6 @@ use SugarCommerce\Network\Remote\Service;
 use WP_Error;
 
 /**
- * Class IPQualityScore
- *
  * IPQualityScore (https://www.ipqualityscore.com/documentation): the two
  * questions a checkout keeps asking, behind one key -- is this address a
  * proxy, and is this inbox real. Its phone, URL, malware, leak, transaction,

@@ -17,8 +17,6 @@ use SugarCommerce\IpLookup\Support\Address;
 use WP_Error;
 
 /**
- * Class Lookup
- *
  * Several providers asked as one: the first that answers, or all of them.
  *
  * Each answer is kept for the rest of the request, failures included, so a

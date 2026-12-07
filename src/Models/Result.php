@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\IpLookup\Models;
 
 /**
- * Class Result
- *
  * What one provider said about one address, in the same shape whichever
  * provider it was.
  *

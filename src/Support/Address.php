@@ -16,8 +16,6 @@ use SugarCommerce\Network\IP;
 use SugarCommerce\Network\Remote\Service;
 
 /**
- * Class Address
- *
  * An address as every provider is asked about it: public, and in its one
  * standard spelling.
  *

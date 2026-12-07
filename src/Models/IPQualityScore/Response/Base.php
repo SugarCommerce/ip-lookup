@@ -16,8 +16,6 @@ use SugarCommerce\IpLookup\Support\Field;
 use SugarCommerce\Network\Models\Remote\Response;
 
 /**
- * Class Base
- *
  * What every IPQualityScore answer carries: whether it worked, its request
  * id and any message.
  *

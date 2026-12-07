@@ -16,8 +16,6 @@ use SugarCommerce\Geo\Countries;
 use SugarCommerce\Network\Models\Remote\Response as Base;
 
 /**
- * Class Response
- *
  * IPinfo's answer for one address. What it holds depends on the plan the
  * key is on: the free plan has the location and `org`, Basic adds the ASN,
  * Business the company, privacy and abuse blocks, Premium the domains.

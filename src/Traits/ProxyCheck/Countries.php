@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\IpLookup\Traits\ProxyCheck;
 
 /**
- * Trait Countries
- *
  * The countries a verdict blocks, and the ones it lets through whatever
  * else is wrong.
  *

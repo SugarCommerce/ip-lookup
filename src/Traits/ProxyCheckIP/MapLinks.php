@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\IpLookup\Traits\ProxyCheckIP;
 
 /**
- * Trait MapLinks
- *
  * Links to the address's coordinates on Google Maps, Apple Maps, Bing
  * and OpenStreetMap.
  *

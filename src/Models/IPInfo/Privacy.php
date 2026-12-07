@@ -15,8 +15,6 @@ namespace SugarCommerce\IpLookup\Models\IPInfo;
 use SugarCommerce\Network\Models\Remote\Response;
 
 /**
- * Class Privacy
- *
  * Whether the address hides who is behind it. Business plan and above.
  *
  * @since 1.0.0

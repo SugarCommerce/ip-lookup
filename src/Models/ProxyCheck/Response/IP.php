@@ -17,8 +17,6 @@ use SugarCommerce\IpLookup\Traits\ProxyCheckIP\Formatted;
 use SugarCommerce\IpLookup\Traits\ProxyCheckIP\MapLinks;
 
 /**
- * Class IP
- *
  * ProxyCheck's answer about one address. The parts written out for a
  * person are in Formatted, the map links in MapLinks.
  *

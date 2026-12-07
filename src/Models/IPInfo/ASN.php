@@ -15,8 +15,6 @@ namespace SugarCommerce\IpLookup\Models\IPInfo;
 use SugarCommerce\Network\Models\Remote\Response;
 
 /**
- * Class ASN
- *
  * The network the address belongs to. Basic plan and above.
  *
  * @since 1.0.0

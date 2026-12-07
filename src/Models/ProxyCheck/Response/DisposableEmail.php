@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\IpLookup\Models\ProxyCheck\Response;
 
 /**
- * Class DisposableEmailResponse
- *
  * Handles response data from the ProxyCheck.io API for disposable email checks.
  *
  * @since 1.0.0

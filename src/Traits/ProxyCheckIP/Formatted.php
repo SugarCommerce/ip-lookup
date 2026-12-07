@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\IpLookup\Traits\ProxyCheckIP;
 
 /**
- * Trait Formatted
- *
  * The answer's parts as one line each, for a person to read: `Germany
  * (DE)`, `51.5074°N, 0.1278°W`, `Login Attempts: 5, Comment Spam: 3`.
  *

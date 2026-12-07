@@ -16,8 +16,6 @@ use SugarCommerce\IpLookup\Models\Result;
 use WP_Error;
 
 /**
- * Interface Provider
- *
  * A service that can say something about an IP address. Each one answers
  * in its own shape and with its own idea of a score; lookup() brings that
  * down to one Result, so a rule or a fraud check can be written once and

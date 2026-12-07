@@ -13,8 +13,6 @@ declare( strict_types=1 );
 namespace SugarCommerce\IpLookup\Support;
 
 /**
- * Class Field
- *
  * One field of a provider's answer, read as the type it should be.
  *
  * An answer is someone else's JSON. A field can turn up as a list where a

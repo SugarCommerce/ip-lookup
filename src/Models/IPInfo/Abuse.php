@@ -15,8 +15,6 @@ namespace SugarCommerce\IpLookup\Models\IPInfo;
 use SugarCommerce\Network\Models\Remote\Response;
 
 /**
- * Class Abuse
- *
  * Who to tell about abuse from the address. Business plan and above.
  *
  * @since 1.0.0

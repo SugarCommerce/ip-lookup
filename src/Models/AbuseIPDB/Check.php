@@ -15,8 +15,6 @@ namespace SugarCommerce\IpLookup\Models\AbuseIPDB;
 use SugarCommerce\Network\Models\Remote\Response;
 
 /**
- * Class Check
- *
  * The `data` block of AbuseIPDB's `/api/v2/check` answer.
  *
  * AbuseIPDB's guidance: 75 and over is high confidence of abuse, 90 and

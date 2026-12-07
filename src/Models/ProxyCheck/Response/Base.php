@@ -16,8 +16,6 @@ use SugarCommerce\IpLookup\Support\Field;
 use SugarCommerce\Network\Models\Remote\Response;
 
 /**
- * Class Base
- *
  * A ProxyCheck answer. The API keys its answer by what was asked -- the
  * address or the email -- beside `status`, `node` and `query time`, so the
  * first other key is the one this response is about.

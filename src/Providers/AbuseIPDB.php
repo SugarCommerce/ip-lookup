@@ -21,8 +21,6 @@ use SugarCommerce\Network\Remote\Service;
 use WP_Error;
 
 /**
- * Class AbuseIPDB
- *
  * AbuseIPDB's Check API (https://docs.abuseipdb.com/): reports collected
  * from thousands of sites, turned into a confidence score out of 100. The
  * free tier allows about a thousand checks a day.
