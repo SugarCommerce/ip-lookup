@@ -38,6 +38,7 @@ class IP extends Base {
 	 * Get the IP address that was checked
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_ip(): ?string {
 		return $this->identifier ?? null;
@@ -47,6 +48,7 @@ class IP extends Base {
 	 * Check if the IP is a proxy
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_proxy(): bool {
 		return 'yes' === ( $this->entry()['proxy'] ?? null );
@@ -56,6 +58,7 @@ class IP extends Base {
 	 * Get the proxy type (e.g., 'Residential', 'VPN', etc.)
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_type(): ?string {
 		return $this->entry_text( 'type' );
@@ -65,6 +68,7 @@ class IP extends Base {
 	 * Get the provider name
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_provider(): ?string {
 		return $this->entry_text( 'provider' );
@@ -74,6 +78,7 @@ class IP extends Base {
 	 * Get the organization name
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_organisation(): ?string {
 		return $this->entry_text( 'organisation' );
@@ -83,6 +88,7 @@ class IP extends Base {
 	 * Get the risk score (0-100)
 	 *
 	 * @return int|null
+	 * @since 1.0.0
 	 */
 	public function get_risk_score(): ?int {
 		return Field::int( $this->entry()['risk'] ?? null );
@@ -104,6 +110,7 @@ class IP extends Base {
 	 * Get the hostname if available
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_hostname(): ?string {
 		return $this->entry_text( 'hostname' );
@@ -113,6 +120,7 @@ class IP extends Base {
 	 * Get the IP range
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_range(): ?string {
 		return $this->entry_text( 'range' );
@@ -122,6 +130,7 @@ class IP extends Base {
 	 * Get ASN information
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_asn(): ?string {
 		return $this->entry_text( 'asn' );
@@ -131,6 +140,7 @@ class IP extends Base {
 	 * Get device information
 	 *
 	 * @return array|null
+	 * @since 1.0.0
 	 */
 	public function get_devices(): ?array {
 		$devices = Field::map( $this->entry()['devices'] ?? null );
@@ -150,6 +160,7 @@ class IP extends Base {
 	 * Only available when risk=2 flag is used
 	 *
 	 * @return array|null
+	 * @since 1.0.0
 	 */
 	public function get_attack_history(): ?array {
 		$history      = [];
@@ -178,6 +189,7 @@ class IP extends Base {
 	 * Get the port number if detected
 	 *
 	 * @return int|null
+	 * @since 1.0.0
 	 */
 	public function get_port(): ?int {
 		return Field::int( $this->entry()['port'] ?? null );
@@ -187,6 +199,7 @@ class IP extends Base {
 	 * Get when this proxy was last seen
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_last_seen(): ?string {
 		return $this->entry_text( 'seen' );
@@ -196,6 +209,7 @@ class IP extends Base {
 	 * Get the operator/ASN information
 	 *
 	 * @return array|null
+	 * @since 1.0.0
 	 */
 	public function get_operator(): ?array {
 		$operator = [];
@@ -215,6 +229,7 @@ class IP extends Base {
 	 * Get continent information
 	 *
 	 * @return array|null
+	 * @since 1.0.0
 	 */
 	public function get_continent(): ?array {
 		if ( null === $this->entry_text( 'continent' ) ) {
@@ -231,6 +246,7 @@ class IP extends Base {
 	 * Get country information
 	 *
 	 * @return array|null
+	 * @since 1.0.0
 	 */
 	public function get_country(): ?array {
 		if ( null === $this->entry_text( 'country' ) ) {
@@ -248,6 +264,7 @@ class IP extends Base {
 	 * Get region information
 	 *
 	 * @return array|null
+	 * @since 1.0.0
 	 */
 	public function get_region(): ?array {
 		if ( null === $this->entry_text( 'region' ) ) {
@@ -264,6 +281,7 @@ class IP extends Base {
 	 * Get city name
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_city(): ?string {
 		return $this->entry_text( 'city' );
@@ -273,6 +291,7 @@ class IP extends Base {
 	 * Get postal/zip code
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_postcode(): ?string {
 		return $this->entry_text( 'postcode' );
@@ -282,6 +301,7 @@ class IP extends Base {
 	 * Get location coordinates
 	 *
 	 * @return array|null
+	 * @since 1.0.0
 	 */
 	public function get_coordinates(): ?array {
 		$latitude  = Field::float( $this->entry()['latitude'] ?? null );
@@ -301,6 +321,7 @@ class IP extends Base {
 	 * Get currency information
 	 *
 	 * @return array|null
+	 * @since 1.0.0
 	 */
 	public function get_currency(): ?array {
 		$currency = Field::map( $this->entry()['currency'] ?? null );
@@ -320,6 +341,7 @@ class IP extends Base {
 	 * Get timezone information
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_timezone(): ?string {
 		return $this->entry_text( 'timezone' );
@@ -330,6 +352,7 @@ class IP extends Base {
 	 * Only available when vpn flag is used
 	 *
 	 * @return bool|null
+	 * @since 1.0.0
 	 */
 	public function is_vpn(): ?bool {
 		$type = $this->get_type();
@@ -341,6 +364,7 @@ class IP extends Base {
 	 * Get operator details including anonymity, popularity and protocols
 	 *
 	 * @return array|null Array of operator details or null if not available
+	 * @since 1.0.0
 	 */
 	public function get_operator_details(): ?array {
 		$operator = Field::map( $this->entry()['operator'] ?? null );
@@ -363,6 +387,7 @@ class IP extends Base {
 	 * Get VPN operator policies if available
 	 *
 	 * @return array|null Array of operator policies or null if not available
+	 * @since 1.0.0
 	 */
 	public function get_operator_policies(): ?array {
 		return Field::map( Field::map( $this->entry()['operator'] ?? null )['policies'] ?? null );
@@ -374,6 +399,7 @@ class IP extends Base {
 	 * @param int $threshold Risk score threshold (default: 70)
 	 *
 	 * @return bool True if risk score exceeds threshold
+	 * @since 1.0.0
 	 */
 	public function is_high_risk( int $threshold = self::RISK_HIGH_THRESHOLD ): bool {
 		return ( $this->get_risk_score() ?? 0 ) > $threshold;

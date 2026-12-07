@@ -36,6 +36,7 @@ trait MapLinks {
 	 * Get Google Maps URL for the coordinates
 	 *
 	 * @return string|null URL to view location on Google Maps
+	 * @since 1.0.0
 	 */
 	public function get_google_maps_url(): ?string {
 		$coordinates = $this->get_coordinates();
@@ -52,6 +53,7 @@ trait MapLinks {
 	 * Get Apple Maps URL for the coordinates
 	 *
 	 * @return string|null URL to view location on Apple Maps
+	 * @since 1.0.0
 	 */
 	public function get_apple_maps_url(): ?string {
 		$coordinates = $this->get_coordinates();
@@ -68,6 +70,7 @@ trait MapLinks {
 	 * Get Bing Maps URL for the coordinates
 	 *
 	 * @return string|null URL to view location on Bing Maps
+	 * @since 1.0.0
 	 */
 	public function get_bing_maps_url(): ?string {
 		$coordinates = $this->get_coordinates();
@@ -84,6 +87,7 @@ trait MapLinks {
 	 * Get OpenStreetMap URL for the coordinates
 	 *
 	 * @return string|null URL to view location on OpenStreetMap
+	 * @since 1.0.0
 	 */
 	public function get_openstreetmap_url(): ?string {
 		$coordinates = $this->get_coordinates();
@@ -101,6 +105,7 @@ trait MapLinks {
 	 * Get all map URLs for the coordinates
 	 *
 	 * @return array Array of map service URLs
+	 * @since 1.0.0
 	 */
 	public function get_map_urls(): array {
 		return [

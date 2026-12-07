@@ -31,10 +31,21 @@ use WP_Error;
  */
 class IPInfo extends Service implements Provider {
 
+	/**
+	 * The provider's id: part of its cache keys, and the start of its
+	 * error codes.
+	 */
 	protected const string ID = 'ipinfo';
 
+	/**
+	 * The provider's name, for error messages.
+	 */
 	protected const string NAME = 'IPinfo';
 
+	/**
+	 * The family whose cache keys its answers are kept under, shared by
+	 * every IP lookup provider.
+	 */
 	protected const string CACHE_GROUP = 'iplookup';
 
 	/**
@@ -289,6 +300,7 @@ class IPInfo extends Service implements Provider {
 	 * @param array $args Arguments to add to.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	private function auth( array $args = array() ): array {
 		if ( '' === $this->api_key ) {
@@ -304,6 +316,7 @@ class IPInfo extends Service implements Provider {
 	 * @param array|WP_Error $response What request() returned.
 	 *
 	 * @return array|WP_Error
+	 * @since 1.0.0
 	 */
 	private function json_answer( array|WP_Error $response ): array|WP_Error {
 		$data = $this->json( $response );

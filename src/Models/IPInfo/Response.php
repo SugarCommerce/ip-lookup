@@ -340,6 +340,7 @@ class Response extends Base {
 	 * @param string $key The field.
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	private function text( string $key ): ?string {
 		$value = $this->data[ $key ] ?? null;

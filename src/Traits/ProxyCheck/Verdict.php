@@ -32,6 +32,7 @@ trait Verdict {
 	 * @param string $address  The address or email it is about.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	private function add_block_status( array $response, string $address ): array {
 		$entry = is_array( $response[ $address ] ?? null ) ? $response[ $address ] : array();
@@ -78,6 +79,7 @@ trait Verdict {
 	 * @param array $entry    What it says about the address.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	private function apply_country_rules( array $response, array $entry ): array {
 		$country = Field::text( $entry['country'] ?? null );

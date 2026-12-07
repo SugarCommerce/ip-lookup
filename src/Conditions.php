@@ -138,6 +138,7 @@ final class Conditions {
 	 * @param ProxyCheck $client The client.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	private static function proxycheck( ProxyCheck $client ): array {
 		$group = __( 'ProxyCheck', 'sugarcommerce' );
@@ -198,6 +199,7 @@ final class Conditions {
 	 * @param IPQualityScore $client The client.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	private static function ipqualityscore( IPQualityScore $client ): array {
 		$group = __( 'IPQualityScore', 'sugarcommerce' );
@@ -267,6 +269,7 @@ final class Conditions {
 	 * @param IPInfo $client The client.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	private static function ipinfo( IPInfo $client ): array {
 		$group   = __( 'IPinfo', 'sugarcommerce' );
@@ -315,6 +318,7 @@ final class Conditions {
 	 * @param AbuseIPDB $client The client.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	private static function abuseipdb( AbuseIPDB $client ): array {
 		$group = __( 'AbuseIPDB', 'sugarcommerce' );
@@ -341,6 +345,7 @@ final class Conditions {
 	 * @param Provider $provider The provider.
 	 *
 	 * @return array<string, array>
+	 * @since 1.0.0
 	 */
 	private static function common( Provider $provider ): array {
 		$id     = $provider->get_id();
@@ -364,6 +369,7 @@ final class Conditions {
 	 * @param array    $args     The rule's arguments.
 	 *
 	 * @return Result|null Null when there is no address or no answer.
+	 * @since 1.0.0
 	 */
 	private static function result( Provider $provider, array $args ): ?Result {
 		$ip = self::ip( $args );
@@ -385,6 +391,7 @@ final class Conditions {
 	 * @param array      $args   The rule's arguments.
 	 *
 	 * @return ProxyCheckIP|null
+	 * @since 1.0.0
 	 */
 	private static function proxycheck_check( ProxyCheck $client, array $args ): ?ProxyCheckIP {
 		$result = self::result( $client, $args );
@@ -402,6 +409,7 @@ final class Conditions {
 	 * @param callable $ask      Asks it.
 	 *
 	 * @return mixed|WP_Error
+	 * @since 1.0.0
 	 */
 	private static function answer( Provider $provider, string $kind, string $subject, callable $ask ): mixed {
 		$key = spl_object_id( $provider ) . "|{$kind}|" . strtolower( $subject );
@@ -420,6 +428,7 @@ final class Conditions {
 	 * @param array $entry ProxyCheck's answer for the address.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	private static function operator_names( array $entry ): array {
 		$operator = $entry['operator'] ?? null;

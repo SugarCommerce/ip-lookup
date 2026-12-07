@@ -36,6 +36,7 @@ trait Builders {
 	 * @param string[] $required    Arguments without which it is skipped.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	private static function boolean( string $group, string $label, string $description, callable $compare, array $required = array() ): array {
 		return array(
@@ -59,6 +60,7 @@ trait Builders {
 	 * @param bool     $percent     Whether it is held to 0-100.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	private static function number( string $group, string $label, string $description, callable $compare, int $example, bool $percent = true ): array {
 		return array(
@@ -84,6 +86,7 @@ trait Builders {
 	 * @param callable $compare     Gives the text, or null for none.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	private static function text( string $group, string $label, string $description, callable $compare ): array {
 		return array(
@@ -105,6 +108,7 @@ trait Builders {
 	 * @param callable $compare     Gives the value or values, or null for none.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	private static function tags( string $group, string $label, string $description, callable $compare ): array {
 		return array(
@@ -128,6 +132,7 @@ trait Builders {
 	 * @param callable       $compare     Gives the value, or null for none.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	private static function choice( string $group, string $label, string $description, array|callable $options, callable $compare ): array {
 		return array(
@@ -150,6 +155,7 @@ trait Builders {
 	 * @param callable $compare Gives the code, or null for none.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	private static function country( string $group, callable $compare ): array {
 		return self::choice(
@@ -169,6 +175,7 @@ trait Builders {
 	 * The continents, as choices.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	private static function continents(): array {
 		$options = array();
@@ -190,6 +197,7 @@ trait Builders {
 	 * @param string[] $labels Their labels, if not the values themselves.
 	 *
 	 * @return array<array{value: string, label: string}>
+	 * @since 1.0.0
 	 */
 	private static function options( array $values, array $labels = array() ): array {
 		$options = array();
@@ -215,6 +223,7 @@ trait Builders {
 	 * @param string $class_name The class, after `Conditions\`: `Operators`.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function rules( string $class_name ): string {
 		return Build::sibling( __NAMESPACE__, 4, 'Conditions\\' . $class_name );

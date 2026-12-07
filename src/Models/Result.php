@@ -442,6 +442,7 @@ final class Result {
 	 * @param bool|null ...$answers The answers.
 	 *
 	 * @return bool|null
+	 * @since 1.0.0
 	 */
 	private static function any( ?bool ...$answers ): ?bool {
 		if ( in_array( true, $answers, true ) ) {
@@ -459,6 +460,7 @@ final class Result {
 	 * @param mixed  $value What the provider gave.
 	 *
 	 * @return mixed
+	 * @since 1.0.0
 	 */
 	private static function clean( string $name, string $type, mixed $value ): mixed {
 		if ( null === $value || ( is_string( $value ) && '' === trim( $value ) ) || is_array( $value ) || is_object( $value ) ) {
@@ -494,6 +496,7 @@ final class Result {
 	 * @param string $value The ASN as given.
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	private static function asn( string $value ): ?string {
 		return 1 === preg_match( '/^(?:AS)?\s*(\d+)$/i', $value, $match ) ? 'AS' . $match[1] : null;

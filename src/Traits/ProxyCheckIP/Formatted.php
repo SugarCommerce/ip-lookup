@@ -29,6 +29,7 @@ trait Formatted {
 	 * in the format: "Name (Code)" e.g., "North America (NA)"
 	 *
 	 * @return string|null Formatted continent string or null if no continent info
+	 * @since 1.0.0
 	 */
 	public function get_formatted_continent(): ?string {
 		$continent = $this->get_continent();
@@ -55,6 +56,7 @@ trait Formatted {
 	 * in the format: "Name (Code) 🇪🇺" e.g., "Germany (DE) 🇪🇺"
 	 *
 	 * @return string|null Formatted country string or null if no country info
+	 * @since 1.0.0
 	 */
 	public function get_formatted_country(): ?string {
 		$country = $this->get_country();
@@ -85,6 +87,7 @@ trait Formatted {
 	 * in the format: "Name (Code)" e.g., "California (CA)"
 	 *
 	 * @return string|null Formatted region string or null if no region info
+	 * @since 1.0.0
 	 */
 	public function get_formatted_region(): ?string {
 		$region = $this->get_region();
@@ -111,6 +114,7 @@ trait Formatted {
 	 * e.g., "Los Angeles, California (CA), United States (US) 90001"
 	 *
 	 * @return string|null Formatted address string or null if no address info
+	 * @since 1.0.0
 	 */
 	public function get_formatted_address(): ?string {
 		$parts = array_filter( [
@@ -130,6 +134,7 @@ trait Formatted {
 	 * e.g., "51.5074°N, 0.1278°W"
 	 *
 	 * @return string|null Formatted coordinates string or null if no coordinates
+	 * @since 1.0.0
 	 */
 	public function get_formatted_coordinates(): ?string {
 		$coordinates = $this->get_coordinates();
@@ -155,6 +160,7 @@ trait Formatted {
 	 * @param string $separator Separator between currency parts (default: ' ')
 	 *
 	 * @return string|null Formatted currency string or null if no currency info
+	 * @since 1.0.0
 	 */
 	public function get_formatted_currency( string $separator = ' ' ): ?string {
 		$currency = $this->get_currency();
@@ -186,6 +192,7 @@ trait Formatted {
 	 * e.g., "Amazon Web Services (AS16509)"
 	 *
 	 * @return string|null Formatted operator string or null if no operator info
+	 * @since 1.0.0
 	 */
 	public function get_formatted_operator(): ?string {
 		$operator = $this->get_operator();
@@ -212,6 +219,7 @@ trait Formatted {
 	 * e.g., "Login Attempts: 5, Comment Spam: 3"
 	 *
 	 * @return string|null Formatted attack history or null if no history
+	 * @since 1.0.0
 	 */
 	public function get_formatted_attack_history(): ?string {
 		$history = $this->get_attack_history();
@@ -235,6 +243,7 @@ trait Formatted {
 	 * e.g., "Address: 145, Subnet: 1024"
 	 *
 	 * @return string|null Formatted devices string or null if no device info
+	 * @since 1.0.0
 	 */
 	public function get_formatted_devices(): ?string {
 		$devices = $this->get_devices();

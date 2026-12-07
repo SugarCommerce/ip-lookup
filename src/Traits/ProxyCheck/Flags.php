@@ -358,6 +358,7 @@ trait Flags {
 	 * @param bool   $enable Whether it is on.
 	 *
 	 * @return static
+	 * @since 1.0.0
 	 */
 	private function flag( string $name, bool $enable ): static {
 		$this->parameters[ $name ] = $enable ? 1 : 0;

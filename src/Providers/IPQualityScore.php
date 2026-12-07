@@ -37,10 +37,21 @@ use WP_Error;
  */
 class IPQualityScore extends Service implements Provider {
 
+	/**
+	 * The provider's id: part of its cache keys, and the start of its
+	 * error codes.
+	 */
 	protected const string ID = 'ipqualityscore';
 
+	/**
+	 * The provider's name, for error messages.
+	 */
 	protected const string NAME = 'IPQualityScore';
 
+	/**
+	 * The family whose cache keys its answers are kept under, shared by
+	 * every IP lookup provider.
+	 */
 	protected const string CACHE_GROUP = 'iplookup';
 
 	/**
@@ -253,6 +264,7 @@ class IPQualityScore extends Service implements Provider {
 	 * @param array        $params     Its parameters.
 	 *
 	 * @return object|WP_Error
+	 * @since 1.0.0
 	 */
 	private function cached( string $response, string $identifier, string $endpoint, array $params ): object {
 		$data = $this->remember( $identifier . '|' . md5( serialize( $params ) ), fn () => $this->call( $endpoint, $params ) );
@@ -267,6 +279,7 @@ class IPQualityScore extends Service implements Provider {
 	 * @param array  $params   Its parameters.
 	 *
 	 * @return array|WP_Error The decoded answer.
+	 * @since 1.0.0
 	 */
 	private function call( string $endpoint, array $params = array() ): array|WP_Error {
 		$method = in_array( $endpoint, self::GET_ENDPOINTS, true ) ? 'GET' : 'POST';
@@ -303,6 +316,7 @@ class IPQualityScore extends Service implements Provider {
 	 * @param array|WP_Error $response What request() returned.
 	 *
 	 * @return array|WP_Error
+	 * @since 1.0.0
 	 */
 	private function answer( array|WP_Error $response ): array|WP_Error {
 		$data = $this->json( $response );
@@ -330,6 +344,7 @@ class IPQualityScore extends Service implements Provider {
 	 * @param string $key The `$_SERVER` key.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function header( string $key ): string {
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- unslashed and cleaned on the next line.

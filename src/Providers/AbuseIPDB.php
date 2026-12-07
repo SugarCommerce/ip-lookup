@@ -34,10 +34,21 @@ use WP_Error;
  */
 class AbuseIPDB extends Service implements Provider {
 
+	/**
+	 * The provider's id: part of its cache keys, and the start of its
+	 * error codes.
+	 */
 	protected const string ID = 'abuseipdb';
 
+	/**
+	 * The provider's name, for error messages.
+	 */
 	protected const string NAME = 'AbuseIPDB';
 
+	/**
+	 * The family whose cache keys its answers are kept under, shared by
+	 * every IP lookup provider.
+	 */
 	protected const string CACHE_GROUP = 'iplookup';
 
 	/**
@@ -170,6 +181,7 @@ class AbuseIPDB extends Service implements Provider {
 	 * @param string $ip The address.
 	 *
 	 * @return array|WP_Error The `data` block.
+	 * @since 1.0.0
 	 */
 	private function fetch( string $ip ): array|WP_Error {
 		$url = add_query_arg(

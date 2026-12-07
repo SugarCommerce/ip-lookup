@@ -280,6 +280,7 @@ final class Capabilities {
 	 * @param string|Provider $provider The service, or its id.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function id( string|Provider $provider ): string {
 		return $provider instanceof Provider ? $provider->get_id() : strtolower( trim( $provider ) );

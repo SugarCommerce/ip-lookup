@@ -34,10 +34,18 @@ abstract class Base extends Response {
 	protected string $identifier;
 
 	/**
-	 * Block status constants
+	 * ProxyCheck's `block` answer when it says to block the address.
 	 */
 	protected const string BLOCK_YES = 'yes';
+
+	/**
+	 * ProxyCheck's `block` answer when it says to let the address through.
+	 */
 	protected const string BLOCK_NO = 'no';
+
+	/**
+	 * ProxyCheck's `block` answer when it has no opinion.
+	 */
 	protected const string BLOCK_NA = 'na';
 
 
@@ -45,6 +53,7 @@ abstract class Base extends Response {
 	 * Initialize the response object
 	 *
 	 * @param array $data Raw response data from ProxyCheck API
+	 * @since 1.0.0
 	 */
 	public function __construct( array $data ) {
 		parent::__construct( $data );
@@ -69,6 +78,7 @@ abstract class Base extends Response {
 	 * Get node information
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_node(): ?string {
 		return Field::text( $this->data['node'] ?? null );
@@ -78,6 +88,7 @@ abstract class Base extends Response {
 	 * Get query time
 	 *
 	 * @return float|null
+	 * @since 1.0.0
 	 */
 	public function get_query_time(): ?float {
 		$time = Field::text( $this->data['query time'] ?? null );
@@ -89,6 +100,7 @@ abstract class Base extends Response {
 	 * Get status message if present
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_status(): ?string {
 		return Field::text( $this->data['status'] ?? null );
@@ -98,6 +110,7 @@ abstract class Base extends Response {
 	 * Get error message if present
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_message(): ?string {
 		return Field::text( $this->data['message'] ?? null );
@@ -107,6 +120,7 @@ abstract class Base extends Response {
 	 * Check if the query was successful
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_successful(): bool {
 		return ( $this->data['status'] ?? 'ok' ) === 'ok';
@@ -116,6 +130,7 @@ abstract class Base extends Response {
 	 * Get block status
 	 *
 	 * @return bool True if IP/email should be blocked
+	 * @since 1.0.0
 	 */
 	public function should_block(): bool {
 		return ( $this->data['block'] ?? self::BLOCK_NO ) === self::BLOCK_YES;
@@ -125,6 +140,7 @@ abstract class Base extends Response {
 	 * Get reason for blocking if blocked
 	 *
 	 * @return string|null Block reason or null if not blocked
+	 * @since 1.0.0
 	 */
 	public function get_block_reason(): ?string {
 		return Field::text( $this->data['block_reason'] ?? null );
@@ -134,6 +150,7 @@ abstract class Base extends Response {
 	 * Get detailed block information
 	 *
 	 * @return array|null Array of block details or null if not available
+	 * @since 1.0.0
 	 */
 	public function get_block_details(): ?array {
 		return Field::map( $this->data['block_details'] ?? null );
