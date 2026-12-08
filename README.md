@@ -229,7 +229,7 @@ read it.
 ## Requirements
 
 * PHP 8.3 or later
-* WordPress 7.1 or later
+* WordPress 7.2 or later
 * sugarcommerce/network (and through it sugarcommerce/plugin) and sugarcommerce/geo
 * sugarcommerce/conditions, for the rules
 * A key for the service you use, except IPinfo and ProxyCheck on their free allowances
