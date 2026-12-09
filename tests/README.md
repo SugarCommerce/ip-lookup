@@ -9,7 +9,9 @@ every request, so a test can say exactly what was sent and how often.
 - **ResultTest** -- the common answer: cleaning, ASNs, and null as no answer.
 - **ServiceTest** -- network's `Remote\Service` through AbuseIPDB: the cache, failures remembered and forgotten, keys kept
   apart, and addresses refused before any request.
-- **Providers/** -- each service's endpoints, URLs, refusals and common answer.
+- **Providers/** -- each service's endpoints, URLs, refusals and common answer;
+  minFraud's request shape (the email hashed, nothing past the minimal fields),
+  its tiers, caching and failures.
 - **LookupTest** -- falling back, asking all, once per request.
 - **ConditionsTest** -- wp-conditions' ids, null on failure, and a rule
   matched through sugarcommerce/conditions.

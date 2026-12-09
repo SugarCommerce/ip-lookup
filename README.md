@@ -5,7 +5,7 @@ the same answer back whichever service it was.
 
 ## What it does
 
-AbuseIPDB, IPinfo, IPQualityScore and ProxyCheck each answer "who is behind
+AbuseIPDB, IPinfo, IPQualityScore, ProxyCheck and MaxMind minFraud each answer "who is behind
 this address?" in their own shape, with their own idea of a score and their
 own way of saying it went wrong. This gives each one a client on the
 WordPress HTTP API -- the address and email questions a checkout asks -- and one
@@ -28,6 +28,7 @@ sugarcommerce/conditions rule builder.
 * Know when a service did not say, rather than reading silence as "no"
 * Fall back to a second service only when the first fails
 * Check an email too: IPQualityScore's validation, ProxyCheck's disposable-address check
+* Score a whole checkout with MaxMind minFraud -- Score, Insights or Factors -- sending only the fields it needs, the email hashed
 * Cache answers and remember failures, per key, with the lifetimes you choose
 * Give owners rules like "Proxy is yes" or "VPN Operator is any of Mullvad", under ids that stay put
 
@@ -67,6 +68,7 @@ more than one job, each job is a trait in `Traits/<Class>/`.
 | `Providers\IPInfo` | a token, or none for the free allowance | location and network; proxy, VPN, Tor, relay and hosting on the Business plan |
 | `Providers\IPQualityScore` | the API key | fraud score, proxy, VPN, Tor, bot, recent abuse, location, network |
 | `Providers\ProxyCheck` | the API key, or none for the free allowance | risk, proxy, VPN, Tor, hosting, location, network |
+| `Providers\MinFraud` | an account id and a licence key | the address's risk; proxy, VPN, Tor, hosting, country and network on Insights and Factors |
 
 Every client takes its settings as an array, and has setters for them:
 
@@ -136,6 +138,54 @@ A score means something slightly different to each service: AbuseIPDB's
 abuse confidence, IPQualityScore's fraud score, ProxyCheck's risk.
 Compare a score with the same service's
 thresholds, not another's.
+
+## Scoring a checkout: MaxMind minFraud
+
+minFraud scores a transaction, not just an address. `assess()` takes what a
+shop knows in its own words and sends the smallest request MaxMind will
+score: the address (only a public one), the browser's user agent and
+language, the email as MaxMind's MD5 of it with its domain (made canonical
+first -- lower case, the `+alias` or Yahoo's `-alias` dropped, Gmail's dots
+taken out -- as MaxMind's own clients do), the billing country and postcode,
+the amount and currency, and a card's issuer number when there is one. An
+empty field is left out, never sent empty.
+
+```php
+use SugarCommerce\IpLookup\Providers\MinFraud;
+
+$minfraud = new MinFraud( $account_id, $licence_key, array( 'tier' => MinFraud::INSIGHTS, 'timeout' => 3 ) );
+
+$answer = $minfraud->assess( array(
+	'ip'              => $order->ip,
+	'email'           => $order->email,
+	'billing_country' => 'GB',
+	'billing_postal'  => 'SW1A 1AA',
+	'amount'          => 49.99,
+	'currency'        => 'GBP',
+) );
+
+if ( is_wp_error( $answer ) ) {
+	return; // No answer is not a "no": decide on an outage yourself.
+}
+
+$answer->get_risk_score();             // 0.01-99: the chance, in per cent, it is fraud
+$answer->get_ip_risk();                // the address's own risk
+$answer->ip_trait( 'is_anonymous_vpn' ); // and is_tor_exit_node, is_hosting_provider... (Insights, Factors)
+$answer->email_flag( 'is_disposable' );  // and is_free, is_high_risk
+$answer->is_billing_in_ip_country();   // and get_billing_distance_to_ip()
+$answer->card_flag( 'is_prepaid' );    // when an issuer number was sent
+$answer->get_risk_reason_codes();      // Factors: the reasons behind the score
+```
+
+Score answers the score and the address's risk; everything else on it is
+null. The answer is cached for a day under the request it answered, so one
+checkout asked about before and after payment is one query; a failure is
+remembered for a minute. MaxMind's error comes back as its own words, with
+its code (`INSUFFICIENT_FUNDS`, `AUTHORIZATION_INVALID`) in the error's
+data: `MinFraud::detail( $error, 'code' )`. The credentials go in an HTTP
+Basic header and never into an error.
+
+`lookup( $ip )` scores an address alone, for the common answer.
 
 ## More than one service
 
@@ -208,10 +258,11 @@ read it.
   several. `src/Conditions.php` (with `src/Traits/Conditions/`) builds the
   rules a shop owner picks from.
 * `src/Models/`: data shapes and nothing that does work. `Result.php` is the
-  common answer; `IPInfo/`, `AbuseIPDB/`, `IPQualityScore/` and `ProxyCheck/`
+  common answer; `IPInfo/`, `AbuseIPDB/`, `IPQualityScore/`, `ProxyCheck/` and `MinFraud/`
   hold each service's own answer, read field by field.
 * `src/Traits/ProxyCheck/` and `src/Traits/ProxyCheckIP/`: the jobs the larger
-  ProxyCheck classes are split into. `src/Support/`: the address and field
+  ProxyCheck classes are split into. `src/Traits/MinFraud/`: turning a checkout
+  into minFraud's request, the email hashed. `src/Support/`: the address and field
   readers every provider shares.
 
 ## Security
@@ -221,7 +272,7 @@ read it.
 * A link a provider sends -- ProxyCheck's VPN operator URL -- comes through only as an http or https address, never `javascript:`
 * A provider's own error text becomes a plain-text, one-line, clipped message, so no markup reaches a notice that prints it
 * An IPinfo batch answer is cached only for the addresses that were asked about
-* Keys stay out of URLs: AbuseIPDB, IPinfo and IPQualityScore get them in a header; only ProxyCheck, which takes no other way, gets a `key` query parameter, over HTTPS
+* Keys stay out of URLs: AbuseIPDB, IPinfo, IPQualityScore and minFraud get them in a header; only ProxyCheck, which takes no other way, gets a `key` query parameter, over HTTPS
 * A key is never part of an error message or error data, and is a `#[\SensitiveParameter]` everywhere it is passed, so stack traces leave it out
 * Every endpoint is a fixed HTTPS address, and every request has a timeout -- an IPinfo batch's held to 1-30 seconds
 * Answers are cached per provider, per key and per question, so two accounts or two questions never share one
@@ -232,7 +283,7 @@ read it.
 * WordPress 7.2 or later
 * sugarcommerce/network (and through it sugarcommerce/plugin) and sugarcommerce/geo
 * sugarcommerce/conditions, for the rules
-* A key for the service you use, except IPinfo and ProxyCheck on their free allowances
+* A key for the service you use, except IPinfo and ProxyCheck on their free allowances (minFraud takes an account id and a licence key)
 
 ## License
 

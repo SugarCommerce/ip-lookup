@@ -124,12 +124,21 @@ final class Capabilities {
 			self::RISK    => self::YES,
 			self::COUNTRY => self::YES,
 		),
+		'minfraud'       => array(
+			self::NETWORK => self::PAID,
+			self::VPN     => self::PAID,
+			self::PROXY   => self::PAID,
+			self::TOR     => self::PAID,
+			self::HOSTING => self::PAID,
+			self::RISK    => self::YES,
+			self::COUNTRY => self::PAID,
+		),
 	);
 
 	/**
 	 * The services that answer nothing without a key.
 	 */
-	private const array NEEDS_KEY = array( 'ipqualityscore', 'abuseipdb' );
+	private const array NEEDS_KEY = array( 'ipqualityscore', 'abuseipdb', 'minfraud' );
 
 	/**
 	 * Every question, named for a person.
@@ -163,6 +172,7 @@ final class Capabilities {
 			'ipqualityscore' => 'IPQualityScore',
 			'proxycheck'     => 'ProxyCheck',
 			'abuseipdb'      => 'AbuseIPDB',
+			'minfraud'       => 'MaxMind minFraud',
 		);
 	}
 
@@ -226,8 +236,10 @@ final class Capabilities {
 		return match ( self::of( $provider )[ $question ] ?? self::UNKNOWN ) {
 			/* translators: %s: a service's name, such as IPinfo. */
 			self::YES  => sprintf( __( 'Every %s plan, the free one included.', 'sugarcommerce' ), $name ),
-			/* translators: %s: a service's name, such as IPinfo. */
-			self::PAID => sprintf( __( 'Only on a paid %s plan.', 'sugarcommerce' ), $name ),
+			self::PAID => 'minfraud' === self::id( $provider )
+				? __( 'Only on the Insights and Factors tiers of MaxMind minFraud.', 'sugarcommerce' )
+				/* translators: %s: a service's name, such as IPinfo. */
+				: sprintf( __( 'Only on a paid %s plan.', 'sugarcommerce' ), $name ),
 			/* translators: %s: a service's name, such as AbuseIPDB. */
 			self::NO   => sprintf( __( '%s does not say.', 'sugarcommerce' ), $name ),
 			default    => __( 'Not known for this service.', 'sugarcommerce' ),
@@ -249,6 +261,7 @@ final class Capabilities {
 			'proxycheck'     => __( 'Optional. Without a key ProxyCheck answers a small number of lookups a day; a free key gives more.', 'sugarcommerce' ),
 			'ipqualityscore' => __( 'Needed. IPQualityScore answers nothing without one; a free account has one.', 'sugarcommerce' ),
 			'abuseipdb'      => __( 'Needed. AbuseIPDB answers nothing without one; a free account has one.', 'sugarcommerce' ),
+			'minfraud'       => __( 'Needed: an account ID and a licence key. MaxMind minFraud is paid per query, with no free allowance.', 'sugarcommerce' ),
 			default          => '',
 		};
 	}
@@ -268,6 +281,7 @@ final class Capabilities {
 			'ipqualityscore' => __( 'IPQualityScore’s fraud score. It calls 75 and up suspicious and 90 and up high risk.', 'sugarcommerce' ),
 			'proxycheck'     => __( 'ProxyCheck’s risk score. The higher it is, the more the address has been seen doing harm.', 'sugarcommerce' ),
 			'abuseipdb'      => __( 'AbuseIPDB’s abuse confidence: how sure it is the address has been used for abuse lately.', 'sugarcommerce' ),
+			'minfraud'       => __( 'MaxMind’s estimate, in per cent, that an order is fraudulent; for an address alone, the address’s own risk.', 'sugarcommerce' ),
 			default          => '',
 		};
 	}

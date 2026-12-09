@@ -16,6 +16,7 @@ use SugarCommerce\IpLookup\Provider;
 use SugarCommerce\IpLookup\Providers\AbuseIPDB;
 use SugarCommerce\IpLookup\Providers\IPInfo;
 use SugarCommerce\IpLookup\Providers\IPQualityScore;
+use SugarCommerce\IpLookup\Providers\MinFraud;
 use SugarCommerce\IpLookup\Providers\ProxyCheck;
 use SugarCommerce\IpLookup\Tests\Support\FakeHttp;
 use WP_Error;
@@ -58,7 +59,7 @@ final class CapabilitiesTest extends TestCase {
 	 * @return void
 	 */
 	public function test_every_service_answers_every_question(): void {
-		$this->assertSame( array( 'ipinfo', 'ipqualityscore', 'proxycheck', 'abuseipdb' ), array_keys( Capabilities::services() ) );
+		$this->assertSame( array( 'ipinfo', 'ipqualityscore', 'proxycheck', 'abuseipdb', 'minfraud' ), array_keys( Capabilities::services() ) );
 
 		foreach ( array_keys( Capabilities::services() ) as $id ) {
 			$this->assertSame( array_keys( Capabilities::labels() ), array_keys( Capabilities::of( $id ) ), $id );
@@ -184,6 +185,29 @@ final class CapabilitiesTest extends TestCase {
 			)
 		);
 		$this->assertAgrees( 'abuseipdb', ( new AbuseIPDB( 'key' ) )->lookup( '8.8.8.8' ) );
+
+		// minFraud's Score tier: the risk, nothing the dearer tiers say.
+		FakeHttp::json(
+			array(
+				'risk_score' => 12.5,
+				'ip_address' => array( 'risk' => 20 ),
+			)
+		);
+		$this->assertAgrees( 'minfraud', ( new MinFraud( '1', 'k' ) )->lookup( '8.8.8.8' ), true );
+
+		FakeHttp::json(
+			array(
+				'risk_score' => 12.5,
+				'ip_address' => array(
+					'risk'    => 20,
+					'country' => array( 'iso_code' => 'DE' ),
+					'traits'  => array( 'autonomous_system_number' => 24940 ),
+				),
+			)
+		);
+		$this->assertAgrees( 'minfraud', ( new MinFraud( '1', 'k', array( 'tier' => 'insights' ) ) )->lookup( '8.8.8.8' ) );
+		$this->assertSame( 'Only on the Insights and Factors tiers of MaxMind minFraud.', Capabilities::describe( 'minfraud', Capabilities::VPN ) );
+		$this->assertTrue( Capabilities::needs_key( 'minfraud' ) );
 	}
 
 	/**
