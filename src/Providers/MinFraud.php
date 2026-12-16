@@ -16,6 +16,7 @@ use SugarCommerce\IpLookup\Models\MinFraud\Response;
 use SugarCommerce\IpLookup\Models\Result;
 use SugarCommerce\IpLookup\Provider;
 use SugarCommerce\IpLookup\Support\Address;
+use SugarCommerce\IpLookup\Support\Field;
 use SugarCommerce\IpLookup\Traits\MinFraud\Transaction;
 use SugarCommerce\Network\Remote\Service;
 use WP_Error;
@@ -261,7 +262,7 @@ class MinFraud extends Service implements Provider {
 		$code = is_scalar( $data['code'] ?? null ) ? (string) $data['code'] : '';
 
 		return array(
-			is_scalar( $data['error'] ?? null ) ? (string) $data['error'] : '',
+			Field::message( $data['error'] ?? null, '' ),
 			'' === $code ? array() : array( 'code' => $code ),
 		);
 	}

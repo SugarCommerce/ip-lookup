@@ -328,6 +328,21 @@ final class MinFraudTest extends TestCase {
 	}
 
 	/**
+	 * What MaxMind says is put on an admin screen: plain text, one line,
+	 * and no longer than a message is.
+	 *
+	 * @return void
+	 */
+	public function test_api_error_is_plain_text_on_one_line(): void {
+		FakeHttp::json( array( 'error' => "<b>Refused</b>\n\n" . str_repeat( 'x', 5000 ) ), 400 );
+
+		$message = ( new MinFraud( '1', 'k' ) )->assess( array() )->get_error_message();
+
+		$this->assertStringStartsWith( 'MaxMind minFraud said: Refused xxx', $message );
+		$this->assertStringEndsWith( 'x…', $message );
+	}
+
+	/**
 	 * A timeout and an unreadable answer are errors, not answers.
 	 *
 	 * @return void
