@@ -74,15 +74,21 @@ Every client takes its settings as an array, and has setters for them:
 
 ```php
 new IPQualityScore( $key, array(
-	'cache'       => true,   // set_cache_enabled()
-	'timeout'     => 3,      // set_timeout(): the longest a request may take
-	'cache_ttl'   => 3600,   // set_cache_ttl(); ProxyCheck defaults to 600
-	'failure_ttl' => 60,     // set_failure_ttl(); 0 retries every time
-	'strictness'  => 1,      // IPQualityScore only: 0 to 3
+	'cache'        => true,  // set_cache_enabled()
+	'timeout'      => 3,     // set_timeout(): the longest a request may take
+	'cache_ttl'    => 3600,  // set_cache_ttl(); ProxyCheck defaults to 600
+	'failure_ttl'  => 60,    // set_failure_ttl(); 0 retries every time
+	'strictness'   => 1,     // IPQualityScore only: 0 to 3
+	'send_browser' => false, // IPQualityScore only: send the address alone
 ) );
 
 new AbuseIPDB( $key, array( 'max_age_days' => 30 ) );
 ```
+
+A lookup sends the address and nothing else about the visitor, but for
+IPQualityScore, which by default is also sent the browser (user agent) and
+languages of the request it is made in: `'send_browser' => false` leaves
+those out. minFraud scores a whole checkout: what it is sent is listed below.
 
 `clear_cache( $what )` forgets one answer, `clear_cache()` every answer that
 provider kept -- with a persistent object cache too, where the answers are

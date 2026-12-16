@@ -72,6 +72,32 @@ final class IPQualityScoreTest extends TestCase {
 	}
 
 	/**
+	 * Told not to say what browser the visitor uses, it sends the address
+	 * and its own settings, and nothing else about them.
+	 *
+	 * @return void
+	 */
+	public function test_the_address_alone(): void {
+		$_SERVER['HTTP_USER_AGENT']      = 'Mozilla/5.0 Test';
+		$_SERVER['HTTP_ACCEPT_LANGUAGE'] = 'cy-GB';
+		FakeHttp::json( array( 'success' => true, 'fraud_score' => 1 ) );
+		FakeHttp::json( array( 'success' => true, 'valid' => true ) );
+
+		$client = new IPQualityScore( 'k', array( 'send_browser' => false ) );
+		$client->lookup( '8.8.8.8' );
+
+		parse_str( (string) wp_parse_url( FakeHttp::last()['url'], PHP_URL_QUERY ), $sent );
+
+		$this->assertSame( '8.8.8.8', $sent['ip'] );
+		$this->assertSame( array( 'strictness', 'allow_public_access_points', 'lighter_penalties', 'fast', 'ip' ), array_keys( $sent ) );
+
+		$client->validate_email( 'pat@example.com' );
+
+		$this->assertArrayNotHasKey( 'user_agent', FakeHttp::last()['args']['body'] );
+		$this->assertArrayNotHasKey( 'user_language', FakeHttp::last()['args']['body'] );
+	}
+
+	/**
 	 * IPQualityScore refuses with a 200 and `success: false`: an error, and
 	 * not cached as an answer.
 	 *

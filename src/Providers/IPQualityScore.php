@@ -31,6 +31,11 @@ use WP_Error;
  * Its strictness is a dial, 0 to 3: each step catches more fraud and more
  * innocent customers with it.
  *
+ * What is sent: the address or email asked about, the settings here, and --
+ * unless `send_browser` is false -- what the visitor of this request calls
+ * their browser and the languages it asks for, which sharpen the score. A
+ * site that tells people only their address is sent turns that off.
+ *
  * @since 1.0.0
  */
 class IPQualityScore extends Service implements Provider {
@@ -84,6 +89,13 @@ class IPQualityScore extends Service implements Provider {
 	private bool $lighter_penalties = false;
 
 	/**
+	 * Whether the visitor's browser and languages are sent too.
+	 *
+	 * @var bool
+	 */
+	private bool $send_browser = true;
+
+	/**
 	 * Build the client.
 	 *
 	 * @since 1.0.0
@@ -91,8 +103,8 @@ class IPQualityScore extends Service implements Provider {
 	 * @param string $api_key The key.
 	 * @param array  $args    The settings every provider takes (`cache`,
 	 *                        `cache_ttl`, `failure_ttl`), and `strictness`,
-	 *                        `allow_public_access_points` and
-	 *                        `lighter_penalties`.
+	 *                        `allow_public_access_points`,
+	 *                        `lighter_penalties` and `send_browser`.
 	 */
 	public function __construct( #[\SensitiveParameter] string $api_key = '', array $args = array() ) {
 		parent::__construct( $api_key, $args );
@@ -107,6 +119,10 @@ class IPQualityScore extends Service implements Provider {
 
 		if ( isset( $args['lighter_penalties'] ) ) {
 			$this->set_lighter_penalties( (bool) $args['lighter_penalties'] );
+		}
+
+		if ( isset( $args['send_browser'] ) ) {
+			$this->set_send_browser( (bool) $args['send_browser'] );
 		}
 	}
 
@@ -162,6 +178,23 @@ class IPQualityScore extends Service implements Provider {
 	 */
 	public function set_lighter_penalties( bool $lighter ): static {
 		$this->lighter_penalties = $lighter;
+
+		return $this;
+	}
+
+	/**
+	 * Send the visitor's user agent and languages with each question, as
+	 * they came with this request. On unless turned off; off, the address
+	 * or email asked about is all that is sent about anybody.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param bool $send Whether to.
+	 *
+	 * @return static
+	 */
+	public function set_send_browser( bool $send ): static {
+		$this->send_browser = $send;
 
 		return $this;
 	}
@@ -280,16 +313,22 @@ class IPQualityScore extends Service implements Provider {
 	 * @since 1.0.0
 	 */
 	private function call( string $endpoint, array $params = array() ): array|WP_Error {
-		$method = in_array( $endpoint, self::GET_ENDPOINTS, true ) ? 'GET' : 'POST';
+		$method  = in_array( $endpoint, self::GET_ENDPOINTS, true ) ? 'GET' : 'POST';
+		$browser = $this->send_browser
+			? array(
+				'user_agent'    => Request::agent(),
+				'user_language' => self::header( 'HTTP_ACCEPT_LANGUAGE' ),
+			)
+			: array();
+
 		$params = array_merge(
 			array(
 				'strictness'                 => $this->strictness,
-				'user_agent'                 => Request::agent(),
-				'user_language'              => self::header( 'HTTP_ACCEPT_LANGUAGE' ),
 				'allow_public_access_points' => $this->allow_public_access_points,
 				'lighter_penalties'          => $this->lighter_penalties,
 				'fast'                       => false,
 			),
+			$browser,
 			$params
 		);
 
