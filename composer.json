@@ -1,6 +1,6 @@
 {
     "name": "sugarcommerce/ip-lookup",
-    "description": "Ask AbuseIPDB, IPinfo, IPQualityScore or ProxyCheck about an IP address from WordPress and get one answer whichever you use: risk, proxy, VPN, Tor, hosting, country and network, cached, with failures remembered, and conditions a shop owner can build rules on.",
+    "description": "Check an IP address for VPNs, proxies and fraud risk from WordPress.",
     "homepage": "https://github.com/SugarCommerce/ip-lookup",
     "type": "library",
     "license": "GPL-2.0-or-later",
