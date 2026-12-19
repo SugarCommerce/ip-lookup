@@ -41,35 +41,7 @@
     "repositories": [
         {
             "type": "path",
-            "url": "../geo",
-            "options": {
-                "symlink": false
-            }
-        },
-        {
-            "type": "path",
-            "url": "../network",
-            "options": {
-                "symlink": false
-            }
-        },
-        {
-            "type": "path",
-            "url": "../plugin",
-            "options": {
-                "symlink": false
-            }
-        },
-        {
-            "type": "path",
-            "url": "../conditions",
-            "options": {
-                "symlink": false
-            }
-        },
-        {
-            "type": "path",
-            "url": "../support",
+            "url": "../*",
             "options": {
                 "symlink": false
             }
