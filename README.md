@@ -15,7 +15,10 @@ result keeps working when the service behind it changes.
 
 Answers are cached. Failures are cached too, for a minute, because the
 alternative is that an outage or a spent quota costs every visitor on the
-checkout a full timeout. And an address that is not on the public internet
+checkout a full timeout. Code that only acts on an answer -- a checkout
+rule, a sign-in check -- can keep it privately instead: `Answers` keeps
+the few things a rule reads, for a day, with the address in neither the
+transient's name nor its value. And an address that is not on the public internet
 -- a private range, loopback, a misread proxy header -- is refused before
 any request, so it costs no quota.
 
@@ -30,6 +33,8 @@ sugarcommerce/conditions rule builder.
 * Check an email too: IPQualityScore's validation, ProxyCheck's disposable-address check
 * Score a whole checkout with MaxMind minFraud -- Score, Insights or Factors -- sending only the fields it needs, the email hashed
 * Cache answers and remember failures, per key, with the lifetimes you choose
+* Keep answers without the address: `Answers` and `Answer`, an IPv6 visitor kept as their /64
+* Check a key and see what the plan really answers: `Probe::run( $provider )`
 * Give owners rules like "Proxy is yes" or "VPN Operator is any of Mullvad", under ids that stay put
 
 ## Installation
@@ -215,6 +220,58 @@ which every provider here is built on -- gives it the key, the cache, the
 failure memory and `is_lookupable()`. Set `CACHE_GROUP = 'iplookup'` to keep
 its transients with the others'.
 
+## Keeping answers without the address
+
+```php
+use SugarCommerce\IpLookup\Answers;
+
+$answers = new Answers( 'myplugin_ipl_' );          // a day, failures a minute
+$answer  = $answers->ask( new ProxyCheck( $key, array( 'cache' => false ) ), $ip );
+
+$answer->ok();             // the service answered
+$answer->asn;              // "AS2856", or ''
+$answer->connections();    // [ 'vpn' ] -- the kinds it said yes to
+$answer->risk;             // 0-100, or null
+$answer->to_array();       // to keep with an order; Answer::from_array() reads it back
+```
+
+A provider's own cache keeps its whole `Result`, the address and the city
+in it, for an hour. `Answers` keeps an `Answer` -- the network and who
+runs it, the country, VPN, proxy, Tor, data centre and the risk score --
+under a name hashed with the site's salt, so a shop that shortens the
+addresses it keeps is not undone by its lookup cache. Give it the
+provider with `'cache' => false`, or there are two caches and one keeps
+the address.
+
+* Each address is asked about once a request and once a day; an IPv6
+  address is its /64, so one visitor cannot spend the plan an address at a
+  time.
+* A failure is kept for a minute under the provider, whoever was asked
+  about, and a service's error is kept with the address taken out.
+* `kept( $provider, $ip )` reads what was kept and sends nothing: for a
+  page that only shows it.
+* `ask( $provider, $ip, $may_send )` asks `$may_send()` before a request,
+  for a limit of your own; false is `Answer::NOT_ASKED`.
+* No answer is still an `Answer`: `UNAVAILABLE`, `SKIPPED` (no address, or a
+  private one) or `NOT_ASKED`, with a `reason` and nothing a rule can match.
+
+## Checking a key
+
+```php
+use SugarCommerce\IpLookup\Probe;
+
+$probe = Probe::run( new IPInfo( $token, array( 'cache' => false ) ) );
+
+$probe['seconds'];                 // how long it took
+$probe['answer']->ok();            // whether it answered
+$probe['answer']->said();          // [ 'network' => 'AS15169', 'vpn' => false, 'risk' => null, ... ]
+Capabilities::describe( 'ipinfo', 'risk' ); // why a question got no answer
+```
+
+It asks about Google's public DNS, 8.8.8.8, so the owner sees what their
+plan says to each question Capabilities asks, not only whether the key
+works.
+
 ## Emails, batches and the rest
 
 ```php
@@ -261,10 +318,11 @@ read it.
 
 * `src/Capabilities.php`: what each service can say, in words.
 * `src/Lookup.php`, `Provider.php` and `src/Providers/`: asking one service or
-  several. `src/Conditions.php` (with `src/Traits/Conditions/`) builds the
+  several. `src/Answers.php`: answers kept between requests without the
+  address. `src/Probe.php`: checking a key. `src/Conditions.php` (with `src/Traits/Conditions/`) builds the
   rules a shop owner picks from.
 * `src/Models/`: data shapes and nothing that does work. `Result.php` is the
-  common answer; `IPInfo/`, `AbuseIPDB/`, `IPQualityScore/`, `ProxyCheck/` and `MinFraud/`
+  common answer, `Answer.php` the part of it worth keeping; `IPInfo/`, `AbuseIPDB/`, `IPQualityScore/`, `ProxyCheck/` and `MinFraud/`
   hold each service's own answer, read field by field.
 * `src/Traits/ProxyCheck/` and `src/Traits/ProxyCheckIP/`: the jobs the larger
   ProxyCheck classes are split into. `src/Traits/MinFraud/`: turning a checkout
@@ -282,6 +340,7 @@ read it.
 * A key is never part of an error message or error data, and is a `#[\SensitiveParameter]` everywhere it is passed, so stack traces leave it out
 * Every endpoint is a fixed HTTPS address, and every request has a timeout -- an IPinfo batch's held to 1-30 seconds
 * Answers are cached per provider, per key and per question, so two accounts or two questions never share one
+* `Answers` keeps no address: its transients are named by a hash keyed with the site's salt -- a plain hash of an IPv4 address is undone by hashing all four billion -- and hold only an `Answer`, which a read checks again, as anything from the database is
 
 ## Requirements
 

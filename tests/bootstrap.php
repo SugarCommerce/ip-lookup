@@ -181,6 +181,26 @@ function sanitize_text_field( $text ) {
 }
 
 /**
+ * @param string $key Key.
+ *
+ * @return string
+ */
+function sanitize_key( $key ) {
+	return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $key ) );
+}
+
+/**
+ * The site's salt: one value, as a real site's is.
+ *
+ * @param string $scheme Scheme.
+ *
+ * @return string
+ */
+function wp_salt( $scheme = 'auth' ) {
+	return 'test-salt-' . $scheme;
+}
+
+/**
  * Core's wp_parse_url(): parse_url(), with a URL that starts with `//` or
  * `/` read as core reads it.
  *
